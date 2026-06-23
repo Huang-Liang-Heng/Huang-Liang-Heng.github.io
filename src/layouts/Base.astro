@@ -1,0 +1,34 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  lang?: 'zh' | 'en';
+  path?: string;
+  title?: string;
+}
+
+const { lang = 'zh', path = '', title } = Astro.props;
+const name = site.name[lang];
+const fullTitle = title ? `${title} · ${name}` : name;
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={site.tagline[lang]} />
+  </head>
+  <body>
+    <Header lang={lang} path={path} />
+    <main class="container">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

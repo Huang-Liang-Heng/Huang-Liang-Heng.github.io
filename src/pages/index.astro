@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base lang="zh" path="" title="">
+  <section class="hero">
+    <img src="/avatar.png" alt={site.name.zh} class="avatar" />
+    <h1>{site.name.zh}</h1>
+    <p class="tagline">{site.role.zh}</p>
+    <p>{site.tagline.zh}</p>
+    <div class="tags">
+      {site.interests.map((i) => <span class="tag">{i.name.zh}</span>)}
+    </div>
+    <a class="cta" href="/research">查看研究方向 →</a>
+  </section>
+</Base>

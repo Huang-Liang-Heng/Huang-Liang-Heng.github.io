@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+
+<Base lang="en" path="" title="">
+  <section class="hero">
+    <img src="/avatar.png" alt={site.name.en} class="avatar" />
+    <h1>{site.name.en}</h1>
+    <p class="tagline">{site.role.en}</p>
+    <p>{site.tagline.en}</p>
+    <div class="tags">
+      {site.interests.map((i) => <span class="tag">{i.name.en}</span>)}
+    </div>
+    <a class="cta" href="/en/research">View research →</a>
+  </section>
+</Base>

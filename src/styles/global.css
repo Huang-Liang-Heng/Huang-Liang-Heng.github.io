@@ -1,0 +1,109 @@
+/* 学术风格 · 衬线 · 暖白 · 深蓝 */
+:root {
+  --ink: #1c1c1c;
+  --paper: #fbfaf7;
+  --accent: #1f3a5f;
+  --muted: #6b6b6b;
+  --rule: #ddd8cc;
+  --code-bg: #f1ede4;
+  --max: 42rem;
+  --serif: Georgia, "Times New Roman", "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+  --sans: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color .15s;
+}
+a:hover { border-bottom-color: var(--accent); }
+
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; letter-spacing: .01em; }
+h1 { font-size: 2rem; margin: 0 0 .8em; }
+h2 { font-size: 1.4rem; margin: 2em 0 .6em; }
+h3 { font-size: 1.15rem; margin: 1.6em 0 .4em; }
+p { margin: 0 0 1.2em; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+/* 页头 */
+.site-header { border-bottom: 1px solid var(--rule); padding: 1.4rem 0; }
+.site-header .row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.site-name { font-size: 1.2rem; font-weight: 600; color: var(--ink); border: none; }
+.site-name:hover { color: var(--accent); border: none; }
+.nav { display: flex; gap: 1.1rem; flex-wrap: wrap; align-items: baseline; }
+.nav a { color: var(--ink); border: none; font-family: var(--sans); font-size: .92rem; }
+.nav a:hover { color: var(--accent); }
+.nav a.active { color: var(--accent); }
+.lang-switch { font-family: var(--sans); font-size: .82rem; color: var(--muted); border: none; }
+.lang-switch:hover { color: var(--accent); }
+
+/* 页脚 */
+.site-footer { border-top: 1px solid var(--rule); margin-top: 4rem; padding: 1.6rem 0; color: var(--muted); font-family: var(--sans); font-size: .85rem; }
+.site-footer a { color: var(--muted); }
+
+/* 首页 hero */
+.hero { padding: 3rem 0 2rem; }
+.hero .avatar { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); margin-bottom: 1.2rem; display: block; }
+.hero h1 { margin-bottom: .3em; }
+.hero .tagline { color: var(--muted); font-size: 1.1rem; margin-bottom: 1.4rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+.tag { font-family: var(--sans); font-size: .82rem; padding: .25rem .7rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); background: #fff; }
+.cta { display: inline-block; margin-top: 1rem; font-family: var(--sans); font-size: .92rem; padding: .5rem 1.1rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; }
+.cta:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* 研究方向 */
+.interest { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.interest:last-child { border: none; }
+.interest h3 { margin: 0 0 .3em; color: var(--accent); }
+.interest p { color: var(--muted); margin: 0; }
+
+/* 项目 */
+.project { padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.project h3 { margin: 0 0 .3em; }
+.project h3 a { color: var(--ink); }
+.project h3 a:hover { color: var(--accent); }
+.project .meta { font-family: var(--sans); font-size: .82rem; color: var(--muted); }
+
+/* 博客列表 */
+.post-list { list-style: none; padding: 0; }
+.post-list li { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.post-list .date { font-family: var(--sans); font-size: .82rem; color: var(--muted); }
+.post-list h3 { margin: .2em 0; }
+
+/* 文章正文 */
+article.post header { border-bottom: 1px solid var(--rule); padding-bottom: 1rem; margin-bottom: 2rem; }
+article.post .date { font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+article.post blockquote { border-left: 3px solid var(--rule); margin: 1.5em 0; padding: .2em 1em; color: var(--muted); }
+article.post code { font-family: "SFMono-Regular", Consolas, monospace; background: var(--code-bg); padding: .1em .35em; border-radius: 3px; font-size: .9em; }
+
+/* 联系页 */
+.contact-list { list-style: none; padding: 0; }
+.contact-list li { padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+.contact-list .label { font-family: var(--sans); font-size: .82rem; color: var(--muted); display: inline-block; width: 5rem; }
+
+/* 工具类 */
+.lead { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.empty { padding: 3rem 0; text-align: center; color: var(--muted); font-family: var(--sans); }
+
+@media (max-width: 600px) {
+  body { font-size: 1rem; }
+  .hero .avatar { width: 5.5rem; height: 5.5rem; }
+  h1 { font-size: 1.6rem; }
+  .nav { gap: .8rem; }
+}

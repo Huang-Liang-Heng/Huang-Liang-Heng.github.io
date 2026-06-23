@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base lang="zh" path="contact" title="联系">
+  <h1>联系</h1>
+  <ul class="contact-list">
+    <li><span class="label">邮箱</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+  </ul>
+  <p class="muted">其他联系方式（GitHub、学术平台等）会在提供后添加。</p>
+</Base>

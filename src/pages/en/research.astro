@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+
+<Base lang="en" path="research" title="Research">
+  <h1>Research</h1>
+  <p class="lead">{site.tagline.en}</p>
+  <div class="interests">
+    {
+      site.interests.map((i) => (
+        <div class="interest">
+          <h3>{i.name.en}</h3>
+          <p>{i.desc.en}</p>
+        </div>
+      ))
+    }
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+
+<Base lang="en" path="contact" title="Contact">
+  <h1>Contact</h1>
+  <ul class="contact-list">
+    <li><span class="label">Email</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+  </ul>
+  <p class="muted">Other channels (GitHub, academic profiles, etc.) will be added once provided.</p>
+</Base>

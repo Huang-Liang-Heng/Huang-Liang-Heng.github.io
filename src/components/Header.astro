@@ -1,0 +1,34 @@
+---
+import { site, nav } from '../data/site';
+
+interface Props {
+  lang?: 'zh' | 'en';
+  path?: string;
+}
+const { lang = 'zh', path = '' } = Astro.props;
+const prefix = lang === 'en' ? '/en' : '';
+
+// 语言切换：去另一语言的同名页面
+const otherLabel = lang === 'zh' ? 'English' : '中文';
+const otherHref = lang === 'zh' ? `/en/${path}` : `/${path}`;
+---
+
+<header class="site-header">
+  <div class="container row">
+    <a class="site-name" href={`${prefix}/`}>{site.name[lang]}</a>
+    <nav class="nav">
+      {
+        nav.map((item) => {
+          const href = item.key === '' ? `${prefix}/` : `${prefix}/${item.key}`;
+          const isActive = item.key === path;
+          return (
+            <a href={href} class={isActive ? 'active' : ''}>
+              {item.label[lang]}
+            </a>
+          );
+        })
+      }
+      <a class="lang-switch" href={otherHref}>{otherLabel}</a>
+    </nav>
+  </div>
+</header>
